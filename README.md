@@ -158,6 +158,20 @@ Plugin a medida para WordPress desarrollado para el **Colegio Casa de la Virgen*
 
 39. **Superadministrador**: los administradores de WordPress pueden hacer en el Área todo lo que hacen las cuentas especiales (Secretaría, Dirección, Portería, Administración, Comunicación, Cocina) además de ver todas las pestañas: confirmar retiradas de autorizaciones, ver todos los alumnos, reservar y anular, etc. No reciben los correos de esas cuentas (solo los de *administrador de la web* cuando un aviso no tiene destinatarios).
 
+40. **Vídeos de los eventos** (pestaña *Vídeos* del Área de Profesores para todos, *Área Profesores › Vídeos* y pestaña *Vídeos* del Área Familias):
+   - Cada evento (Festival de Navidad, Fin de curso, Graduación…) es una **lista oculta de YouTube** del canal del colegio. Las familias y el profesorado ven todos los eventos agrupados por curso escolar, con buscador, categorías, la marca **Nuevo** (30 días de serie) y un reproductor que pasa solo al siguiente vídeo (`youtube-nocookie.com`). La primera vez se pide aceptar el **aviso de uso responsable**.
+   - **Todas las familias ven todos los eventos**, pero arriba sale destacado **«Las actuaciones de vuestros hijos»**: un vídeo marcado con un curso (p. ej. *3 años A*) se relaciona con la promoción, así que al curso siguiente se sigue destacando a quien entonces estaba en esa clase. Los tutores ven destacadas las de su clase.
+   - **Gestionar** (cuentas de **Comunicación** y administradores, botón *Gestionar* de la pestaña):
+     - *Vídeos subidos sin evento*: los últimos vídeos del canal; se eligen y se **crea el evento** (se crea la lista oculta en YouTube) o se añaden a uno. Lo que no es de eventos se marca *No es de eventos*.
+     - *Importar listas del canal*: las listas que ya existen (las antiguas) se traen con un clic, se pueden publicar al importarlas y se marcan *No es de eventos* las demás. También se puede pegar la dirección de una lista (funciona sin conectar el canal).
+     - Editor: nombre, fecha, categoría, descripción, orden (se aplica en YouTube), **curso** y detalle de cada vídeo (el curso se adivina del título si se puede), portada, **«Poner los nombres en YouTube»** con la plantilla `{evento} · {curso} · {detalle}`, publicar ya o **programar**, retirar, actualizar desde YouTube y borrar (solo de la web; nunca se borra nada de YouTube).
+     - Al publicar se ofrece **anunciarlo en los espacios de aula**: abre *Comunicados* con el texto preparado y todos los espacios marcados.
+   - **Avisos de seguridad**: lista o vídeo **público**, vídeos borrados, privados, sin procesar o que no se pueden insertar, con botón *Arreglar* (pasar a oculto, quitar de la lista). No se puede publicar mientras haya algo público. Cada día a las 7:00 se revisan los eventos publicados y se avisa por correo (grupo *Vídeos* en *Avisos*: *Problemas en los vídeos* y *Vídeos nuevos en el canal*, de serie a Comunicación).
+   - **Estadísticas**: cuántas familias han abierto cada evento.
+   - Ajustes en *Área Profesores › Vídeos*: textos, aviso, plantilla de nombres, días de *Nuevo*, categorías y el texto del comunicado (`{evento}`, `{enlace}`, `{fecha}`; para `{enlace}` hace falta la dirección del Área Familias en *Conexiones*).
+   - Conexión: *Conexiones › 5. Canal de YouTube* (ver *Configuración*). Tablas `wp_ap_videos_eventos`, `wp_ap_videos` y `wp_ap_videos_vistas`.
+   - API: `GET /videos?email=` (eventos publicados con los vídeos destacados de esa familia) y `POST /videos/visto` (`evento_id`, `email`).
+
 13. **Envío automático (cron)**: el plugin revisa cada 5 minutos si hay comunicados programados. En *Espacios de Chat* se ve si el cron funciona y el comando para crearlo en cPanel:
    `wget -q -O /dev/null "https://TU-WEB/wp-cron.php?doing_wp_cron" >/dev/null 2>&1`
 
@@ -172,6 +186,7 @@ Plugin a medida para WordPress desarrollado para el **Colegio Casa de la Virgen*
    - `wp_ap_comedor_registros`
    - `wp_ap_solicitudes_acceso`
    - `wp_ap_matriculas` (solicitudes de matrícula de las familias nuevas, cifradas)
+   - `wp_ap_videos_eventos`, `wp_ap_videos` y `wp_ap_videos_vistas` (vídeos de los eventos)
 
 ---
 
@@ -189,3 +204,9 @@ Plugin a medida para WordPress desarrollado para el **Colegio Casa de la Virgen*
    - El plugin inyecta automáticamente la pantalla correspondiente en cada página; no hace falta pegar ningún shortcode (el contenido del editor se sustituye).
    - Si la página de cocina debe verse sin iniciar sesión, márcala en *Páginas públicas*.
    - Los shortcodes `[loginprofesores]`, `[area_profesores]` y `[comedorhoy]` siguen funcionando por compatibilidad.
+
+3. **Canal de YouTube (para la pestaña Vídeos):** en **Área Profesores > Conexiones > 5. Canal de YouTube** están los pasos. Resumen:
+   - Con la **cuenta personal** dueña del canal (no la del colegio) crea un proyecto en Google Cloud, activa **YouTube Data API v3**, configura la pantalla de consentimiento como **Externa** y **publícala** (en modo *Prueba* la conexión caduca cada 7 días).
+   - Crea un **ID de cliente OAuth** de tipo *Aplicación web* con el URI de redirección `https://TU-WEB/wp-admin/admin-post.php`.
+   - Pega el ID y el secreto, pulsa **Conectar** y elige el **canal del colegio** (la cuenta de marca). Google avisará de que la aplicación no está verificada: *Configuración avanzada › Ir a …*.
+

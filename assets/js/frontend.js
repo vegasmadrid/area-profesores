@@ -979,6 +979,15 @@
                 $comAlert.hide();
             }
 
+            // Other tabs (Vídeos › «Anunciarlo en los espacios») open Comunicados already filled in,
+            // with every space ticked: the person still reviews it and presses "Publicar".
+            window.apComunicadoRellenar = function(d) {
+                if (!$comForm.length) { return false; } // no Chat spaces connected yet
+                fillForm({ titulo: d.titulo || '', mensaje: d.mensaje || '', espacios: [] });
+                $comForm.find('[data-ap-select="all"]').first().trigger('click');
+                return true;
+            };
+
             // Fill the form from a stored announcement (edit or template).
             function fillForm(data, editId) {
                 resetComForm();

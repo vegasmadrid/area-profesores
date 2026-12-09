@@ -65,7 +65,7 @@ class Area_Profesores_Conexiones {
      */
     public static function orden() {
         return array(
-            'dia'    => array('area-profesores', 'area-profesores-solicitudes', 'area-profesores-alumnos', 'area-profesores-reservas', 'area-profesores-comedor', 'area-profesores-aulas', 'area-profesores-chat', 'area-profesores-enlaces'),
+            'dia'    => array('area-profesores', 'area-profesores-solicitudes', 'area-profesores-alumnos', 'area-profesores-reservas', 'area-profesores-comedor', 'area-profesores-aulas', 'area-profesores-chat', 'area-profesores-videos', 'area-profesores-enlaces'),
             'config' => array('area-profesores-ajustes', self::SLUG, 'area-profesores-cuentas', 'area-profesores-pestanas', 'area-profesores-correos'),
         );
     }

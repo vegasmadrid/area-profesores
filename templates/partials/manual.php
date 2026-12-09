@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 $mv = array_merge(array(
     'entrar' => true, 'comedor' => true, 'mi_comida' => true, 'alumnos' => true, 'reservas' => true,
-    'enlaces' => true, 'espacios' => true, 'comensales' => true, 'matriculas' => true, 'comunicados' => true, 'proteccion' => true, 'proteccion_gestion' => true, 'dudas' => true,
+    'enlaces' => true, 'espacios' => true, 'comensales' => true, 'matriculas' => true, 'comunicados' => true, 'proteccion' => true, 'proteccion_gestion' => true, 'videos' => true, 'videos_gestion' => true, 'dudas' => true,
 ), isset($mv) ? (array) $mv : array());
 $maj = isset($maj) ? $maj : Area_Profesores_Comensales::ajustes();
 $m_rec = $maj['hora_recordatorio'];
@@ -35,6 +35,7 @@ $m_secciones = array(
     'matriculas'  => __('Nuevas familias (solicitudes de matrícula)', 'area-profesores'),
     'comunicados' => __('Comunicados (Dirección y Comunicación)', 'area-profesores'),
     'proteccion'  => __('Protección de datos (fotos y vídeos)', 'area-profesores'),
+    'videos'      => __('Vídeos de los eventos', 'area-profesores'),
     'dudas'       => __('Preguntas frecuentes', 'area-profesores'),
 );
 ?>
@@ -253,6 +254,26 @@ $m_secciones = array(
     <p><?php esc_html_e('En «Mis alumnos» los alumnos sin autorización llevan la marca 📵, y al publicar un comunicado con foto se avisa si en esas clases hay alumnos sin autorización. Cuando a un profesor se le asigna una tutoría, recibe por correo la lista de su clase.', 'area-profesores'); ?></p>
     <?php if (!empty($mv['proteccion_gestion'])) : ?>
         <p><strong><?php esc_html_e('Secretaría:', 'area-profesores'); ?></strong> <?php esc_html_e('las familias pueden retirar o dar su autorización desde el Área Familias. Dar la autorización es inmediato; retirarla queda «En revisión» hasta que la confirmas aquí (bloque «Retiradas pendientes de confirmar»), para que dé tiempo a avisar a los tutores. Si pasa el plazo, te llega un recordatorio cada día. Con «Cambiar» registras a mano lo que te digan en papel o por correo (siempre con el motivo), y ves el historial de cada alumno. Recuerda anotarlo también en Alexia.', 'area-profesores'); ?></p>
+    <?php endif; ?>
+</section>
+<?php endif; ?>
+
+<?php if ($mv['videos']) : $m_i++; ?>
+<section class="ap-manual-sec" id="ayuda-videos">
+    <h3><span><?php echo (int) $m_i; ?></span> <?php echo esc_html($m_secciones['videos']); ?></h3>
+    <p><?php esc_html_e('Los vídeos de las actuaciones y eventos del colegio (Navidad, fin de curso, graduaciones…), igual que los ven las familias en su Área: por cursos escolares, con buscador. Pulsa en un evento para verlo; los vídeos pasan solos de uno al siguiente. Si eres tutor/a, arriba salen las actuaciones de tu clase (también las de cursos anteriores de esos mismos alumnos).', 'area-profesores'); ?></p>
+    <p><?php esc_html_e('Los vídeos están en el canal de YouTube del colegio como «ocultos»: no salen en el canal ni en las búsquedas, pero quien tenga el enlace puede verlos. No compartas los enlaces fuera del colegio.', 'area-profesores'); ?></p>
+    <?php if (!empty($mv['videos_gestion'])) : ?>
+        <p><strong><?php esc_html_e('Comunicación (botón «Gestionar»):', 'area-profesores'); ?></strong></p>
+        <ol>
+            <li><?php esc_html_e('Quien graba sube los vídeos al canal como «Oculto» (nunca «Público»). Al día siguiente te llega un correo si hay vídeos nuevos sin evento.', 'area-profesores'); ?></li>
+            <li><?php esc_html_e('En «Vídeos subidos sin evento» marca los del evento, escribe su nombre (p. ej. «Festival de Navidad 2025»), la fecha y la categoría, y pulsa «Crear el evento»: la web crea la lista oculta en YouTube y mete los vídeos. Para añadir vídeos a un evento que ya existe, elige «Añadir a: …».', 'area-profesores'); ?></li>
+            <li><?php esc_html_e('En el evento, marca el curso de cada vídeo (una clase, los dos grupos, toda una etapa o todo el colegio) y, si quieres, un detalle (la canción…). Ordénalos con las flechas y elige la portada. Con «Poner los nombres en YouTube» todos los vídeos se llaman igual: «Evento · Curso · Detalle».', 'area-profesores'); ?></li>
+            <li><?php esc_html_e('«Guardar y publicar ya» (o «Programar…») y después «Anunciarlo en los espacios»: se abre Comunicados con el mensaje preparado y todos los espacios marcados; revísalo y publícalo.', 'area-profesores'); ?></li>
+            <li><?php esc_html_e('Los avisos en rojo (lista o vídeo en «Público», vídeo borrado o privado) tienen su botón «Arreglar». La web lo revisa cada mañana y te avisa por correo.', 'area-profesores'); ?></li>
+            <li><?php esc_html_e('«Importar listas del canal» sirve para traer las listas antiguas: marca las de eventos e impórtalas; las que no son de eventos, márcalas como «No es de eventos».', 'area-profesores'); ?></li>
+        </ol>
+        <p><?php esc_html_e('«Retirar del Área Familias» y «Borrar el evento» no tocan YouTube: la lista y los vídeos siguen en el canal.', 'area-profesores'); ?></p>
     <?php endif; ?>
 </section>
 <?php endif; ?>

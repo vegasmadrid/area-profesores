@@ -3,7 +3,7 @@
  * Plugin Name: Área Profesores - Colegio
  * Plugin URI:  https://colegio.local/
  * Description: Gestión integral del Área de Profesores integrada en la web escolar. Control de acceso por profesor, asignación de tutorías, y registro diario de comensales para el comedor escolar mediante el shortcode [area_profesores].
- * Version:     1.33.0
+ * Version:     1.34.0
  * Author:      Colegio
  * Text Domain: area-profesores
  * Domain Path: /languages
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
-define('AREA_PROFESORES_VERSION', '1.33.0');
+define('AREA_PROFESORES_VERSION', '1.34.0');
 define('AREA_PROFESORES_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AREA_PROFESORES_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -42,6 +42,8 @@ require_once AREA_PROFESORES_PLUGIN_DIR . 'includes/class-pestanas.php';
 require_once AREA_PROFESORES_PLUGIN_DIR . 'includes/class-matriculas.php';
 require_once AREA_PROFESORES_PLUGIN_DIR . 'includes/class-conexiones.php';
 require_once AREA_PROFESORES_PLUGIN_DIR . 'includes/class-proteccion.php';
+require_once AREA_PROFESORES_PLUGIN_DIR . 'includes/class-youtube.php';
+require_once AREA_PROFESORES_PLUGIN_DIR . 'includes/class-videos.php';
 
 /**
  * Main Plugin Class
@@ -82,6 +84,8 @@ class Area_Profesores_Plugin {
         Area_Profesores_Matriculas::get_instance();
         Area_Profesores_Conexiones::get_instance();
         Area_Profesores_Proteccion::get_instance();
+        Area_Profesores_YouTube::get_instance();
+        Area_Profesores_Videos::get_instance();
 
         // Create/upgrade the database tables after every plugin update (the activation
         // hook does not run when the plugin files are replaced without reactivating it).
@@ -105,6 +109,7 @@ class Area_Profesores_Plugin {
         Area_Profesores_Comensales::create_tables();
         Area_Profesores_Matriculas::create_tables();
         Area_Profesores_Proteccion::create_tables();
+        Area_Profesores_Videos::create_tables();
     }
 
     /**
@@ -114,7 +119,7 @@ class Area_Profesores_Plugin {
         // The version plus the date of the files that define the tables: if a file is
         // uploaded after the main one (updates by FTP), the tables are updated again.
         $firma = AREA_PROFESORES_VERSION;
-        foreach (array('class-comedor', 'class-solicitudes', 'class-alumnos', 'class-reservas', 'class-comensales', 'class-matriculas', 'class-proteccion') as $f) {
+        foreach (array('class-comedor', 'class-solicitudes', 'class-alumnos', 'class-reservas', 'class-comensales', 'class-matriculas', 'class-proteccion', 'class-videos') as $f) {
             $firma .= '|' . (int) @filemtime(AREA_PROFESORES_PLUGIN_DIR . 'includes/' . $f . '.php');
         }
         $firma = AREA_PROFESORES_VERSION . '-' . substr(md5($firma), 0, 8);
@@ -150,7 +155,7 @@ class Area_Profesores_Plugin {
      * Deactivation hook
      */
     public function deactivate() {
-        // Reserved for cleanup if needed
+        wp_clear_scheduled_hook(Area_Profesores_Videos::CRON);
     }
 
     /**

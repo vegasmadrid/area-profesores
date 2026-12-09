@@ -238,6 +238,17 @@ class Area_Profesores_Shortcode {
         // Protección de datos: who cannot appear in photos (every teacher).
         $proteccion = Area_Profesores_Proteccion::datos_portal($user_id);
 
+        // Vídeos de los eventos (everybody sees them; Comunicación also manages them).
+        $videos = Area_Profesores_Videos::datos_portal($user_id);
+        if ($videos !== null) {
+            wp_enqueue_style('area-profesores-videos', AREA_PROFESORES_PLUGIN_URL . 'assets/css/videos.css', array(), AREA_PROFESORES_VERSION);
+            wp_enqueue_script('area-profesores-videos-visor', AREA_PROFESORES_PLUGIN_URL . 'assets/js/videos-visor.js', array(), AREA_PROFESORES_VERSION, true);
+            wp_add_inline_script('area-profesores-videos-visor', "(function(){var d=document.getElementById('ap-videos-data'),r=document.getElementById('ap-videos-visor');if(!d||!r||!window.VideosVisor){return;}var x=JSON.parse(d.textContent);window.apVideosVisor=new VideosVisor(r,{eventos:x.eventos,aviso:x.aviso,destacadosTitulo:" . wp_json_encode(__('Las actuaciones de tu clase', 'area-profesores')) . ",vacio:" . wp_json_encode(__('Todavía no hay vídeos publicados.', 'area-profesores')) . ",storageKey:'ap-videos-aviso'});})();");
+            if ($videos['gestion']) {
+                wp_enqueue_script('area-profesores-videos-gestion', AREA_PROFESORES_PLUGIN_URL . 'assets/js/videos-gestion.js', array('area-profesores-videos-visor', 'area-profesores-frontend'), AREA_PROFESORES_VERSION, true);
+            }
+        }
+
         // Ayuda: manual of the tabs this teacher can see.
         $ayuda = array(
             'mv' => array(
@@ -251,6 +262,8 @@ class Area_Profesores_Shortcode {
                 'enlaces'     => $P::ve($user_id, 'enlaces'),
                 'espacios'    => $P::ve($user_id, 'espacios'),
                 'proteccion'  => $proteccion !== null,
+                'videos'      => $videos !== null,
+                'videos_gestion' => $videos !== null && $videos['gestion'],
                 'proteccion_gestion' => $proteccion !== null && $proteccion['gestion'],
             ),
             'completo_url' => admin_url('admin-post.php?action=ap_manual'),

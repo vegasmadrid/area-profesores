@@ -26,6 +26,7 @@ if (!defined('ABSPATH')) {
             <tr><td><a href="#ap-google-familias"><strong><?php esc_html_e('2. Cuentas de las familias nuevas', 'area-profesores'); ?></strong></a></td><td><?php esc_html_e('Crear la cuenta del colegio de cada familia nueva y meterla en el grupo de familias', 'area-profesores'); ?></td><td><?php echo $ap_gf_ok_idx ? '<span class="ap-status-pill ap-status-success">' . esc_html__('Conectada', 'area-profesores') . '</span>' : '<span class="ap-status-pill ap-status-warning">' . esc_html__('Sin conectar', 'area-profesores') . '</span>'; ?></td></tr>
             <tr><td><a href="#ap-cuentas-publicar"><strong><?php esc_html_e('3. Cuentas para publicar los comunicados', 'area-profesores'); ?></strong></a></td><td><?php esc_html_e('Publicar los comunicados en Google Chat como la cuenta del colegio', 'area-profesores'); ?></td><td><?php echo Area_Profesores_Google::cuentas() ? '<span class="ap-status-pill ap-status-success">' . esc_html(sprintf(_n('%d cuenta', '%d cuentas', count(Area_Profesores_Google::cuentas()), 'area-profesores'), count(Area_Profesores_Google::cuentas()))) . '</span>' : '<span class="ap-status-pill">' . esc_html__('Ninguna (se usan los webhooks)', 'area-profesores') . '</span>'; ?></td></tr>
             <tr><td><a href="#ap-api"><strong><?php esc_html_e('4. Conexión con el Área Familias', 'area-profesores'); ?></strong></a></td><td><?php esc_html_e('La web de familias: espacios de aula, datos de la familia, reservas y matrícula online', 'area-profesores'); ?></td><td><?php echo $ap_api_idx ? '<span class="ap-status-pill ap-status-success">' . esc_html__('Activada', 'area-profesores') . '</span>' : '<span class="ap-status-pill ap-status-warning">' . esc_html__('Desactivada', 'area-profesores') . '</span>'; ?></td></tr>
+            <tr><td><a href="#ap-youtube"><strong><?php esc_html_e('5. Canal de YouTube', 'area-profesores'); ?></strong></a></td><td><?php esc_html_e('Vídeos de los eventos: crear las listas ocultas, ver los vídeos subidos y los avisos de seguridad', 'area-profesores'); ?></td><td><?php echo Area_Profesores_YouTube::is_connected() ? '<span class="ap-status-pill ap-status-success">' . esc_html(Area_Profesores_YouTube::get_settings()['canal_titulo']) . '</span>' : '<span class="ap-status-pill ap-status-warning">' . esc_html__('Sin conectar', 'area-profesores') . '</span>'; ?></td></tr>
         </tbody>
     </table>
 
@@ -241,6 +242,64 @@ if (!defined('ABSPATH')) {
                     <?php endif; ?>
                 </form>
             </div>
+
+        <!-- Canal de YouTube (proyecto de Google aparte) -->
+        <?php $ap_yt = Area_Profesores_YouTube::get_settings(); $ap_yt_ok = Area_Profesores_YouTube::is_connected(); ?>
+        <div class="ap-settings-card ap-chat-help" id="ap-youtube">
+            <h2 class="ap-settings-section-title"><span class="dashicons dashicons-video-alt3"></span> <?php esc_html_e('5. Canal de YouTube (vídeos de los eventos)', 'area-profesores'); ?></h2>
+            <p><?php esc_html_e('Con el canal conectado, Comunicación ve en la pestaña «Vídeos» los vídeos recién subidos, crea desde ahí la lista oculta del evento, la ordena, marca el curso de cada vídeo y la publica en el Área Familias. La web también comprueba cada día que ninguna lista ni ningún vídeo publicado esté en «Público» por error.', 'area-profesores'); ?></p>
+
+            <?php if ($ap_yt_ok) : ?>
+                <p style="display:flex;align-items:center;gap:10px;">
+                    <?php if ($ap_yt['canal_foto'] !== '') : ?><img src="<?php echo esc_url($ap_yt['canal_foto']); ?>" alt="" width="40" height="40" style="border-radius:50%;"><?php endif; ?>
+                    <span><span class="ap-status-pill ap-status-success"><?php esc_html_e('Conectado', 'area-profesores'); ?></span>
+                    <a href="<?php echo esc_url($ap_yt['canal_url']); ?>" target="_blank" rel="noopener"><strong><?php echo esc_html($ap_yt['canal_titulo']); ?></strong></a>
+                    <?php if ($ap_yt['conectado'] !== '') : ?><span class="description"> · <?php printf(esc_html__('desde el %s', 'area-profesores'), esc_html(date_i18n(get_option('date_format'), strtotime($ap_yt['conectado'])))); ?></span><?php endif; ?></span>
+                </p>
+                <?php if ($ap_yt['error'] !== '') : ?>
+                    <div class="notice notice-error inline"><p><?php printf(esc_html__('La última vez YouTube rechazó el permiso (%s). Desconecta y vuelve a conectar el canal.', 'area-profesores'), esc_html($ap_yt['error'])); ?></p></div>
+                <?php endif; ?>
+            <?php endif; ?>
+
+            <details <?php echo Area_Profesores_YouTube::is_configured() ? '' : 'open'; ?>>
+                <summary><strong><?php esc_html_e('Cómo crear el proyecto de Google para YouTube (una sola vez)', 'area-profesores'); ?></strong></summary>
+                <p class="description"><?php esc_html_e('El canal es una cuenta de marca de una cuenta personal (@gmail.com), así que se usa un proyecto de Google Cloud aparte, creado con esa cuenta personal. No toques el proyecto del apartado 1: las conexiones de Google Chat y de las familias seguirían funcionando igual.', 'area-profesores'); ?></p>
+                <ol class="ap-google-steps">
+                    <li><?php echo wp_kses(__('Entra en <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> con <strong>tu cuenta personal</strong> (la que gestiona el canal) y crea un proyecto nuevo, por ejemplo «Vídeos del colegio».', 'area-profesores'), array('a' => array('href' => array(), 'target' => array(), 'rel' => array()), 'strong' => array())); ?></li>
+                    <li><?php esc_html_e('En «APIs y servicios › Biblioteca» activa la «YouTube Data API v3».', 'area-profesores'); ?></li>
+                    <li><?php esc_html_e('En «Pantalla de consentimiento de OAuth» (o «Google Auth Platform») elige el tipo «Externo», pon un nombre (p. ej. «Área de Profesores»), tu correo de asistencia y de contacto, y guarda. No hace falta añadir permisos ni enviar nada a verificar.', 'area-profesores'); ?></li>
+                    <li><?php esc_html_e('En «Público» pulsa «Publicar la aplicación» (pasa de «Prueba» a «En producción»). Es importante: en «Prueba» Google corta la conexión cada 7 días.', 'area-profesores'); ?></li>
+                    <li><?php esc_html_e('En «Credenciales» (o «Clientes») crea un «ID de cliente de OAuth» de tipo «Aplicación web» con este URI de redirección autorizado:', 'area-profesores'); ?><br><code><?php echo esc_html(Area_Profesores_YouTube::get_redirect_uri()); ?></code></li>
+                    <li><?php esc_html_e('Copia aquí el ID de cliente y el secreto y guarda.', 'area-profesores'); ?></li>
+                    <li><?php esc_html_e('Pulsa «Conectar el canal»: elige tu cuenta personal y, cuando Google pregunte, el canal del colegio. Saldrá el aviso «Google no ha verificado esta aplicación»: pulsa «Configuración avanzada» › «Ir a … (no seguro)» y acepta. Es normal: la aplicación es tuya y solo la usas tú.', 'area-profesores'); ?></li>
+                </ol>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" autocomplete="off">
+                    <input type="hidden" name="action" value="ap_youtube_save">
+                    <?php wp_nonce_field('ap_youtube_save'); ?>
+                    <p>
+                        <label for="ap-yt-id"><strong><?php esc_html_e('ID de cliente', 'area-profesores'); ?></strong></label><br>
+                        <input type="text" id="ap-yt-id" name="client_id" class="widefat code" value="<?php echo esc_attr($ap_yt['client_id']); ?>">
+                    </p>
+                    <p>
+                        <label for="ap-yt-secret"><strong><?php esc_html_e('Secreto de cliente', 'area-profesores'); ?></strong></label><br>
+                        <input type="password" id="ap-yt-secret" name="client_secret" class="widefat" value="" placeholder="<?php echo $ap_yt['client_secret'] !== '' ? esc_attr__('(guardado; déjalo vacío para mantenerlo)', 'area-profesores') : ''; ?>">
+                    </p>
+                    <p><button type="submit" class="button"><?php esc_html_e('Guardar', 'area-profesores'); ?></button></p>
+                </form>
+            </details>
+
+            <?php if (Area_Profesores_YouTube::is_configured()) : ?>
+                <p>
+                    <?php if ($ap_yt_ok) : ?>
+                        <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=ap_youtube_connect'), 'ap_youtube_connect')); ?>"><?php esc_html_e('Volver a conectar', 'area-profesores'); ?></a>
+                        <a class="button button-link-delete" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=ap_youtube_disconnect'), 'ap_youtube_disconnect')); ?>" onclick="return confirm('<?php echo esc_js(__('¿Desconectar el canal? Los vídeos publicados se seguirán viendo, pero no se podrán crear listas ni comprobar los avisos.', 'area-profesores')); ?>');"><?php esc_html_e('Desconectar', 'area-profesores'); ?></a>
+                    <?php else : ?>
+                        <a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=ap_youtube_connect'), 'ap_youtube_connect')); ?>"><?php esc_html_e('Conectar el canal', 'area-profesores'); ?></a>
+                    <?php endif; ?>
+                    <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=' . Area_Profesores_Videos::SLUG)); ?>"><?php esc_html_e('Ajustes de los vídeos', 'area-profesores'); ?></a>
+                </p>
+            <?php endif; ?>
+        </div>
 
     </div>
 </div>
