@@ -290,7 +290,14 @@ class Area_Profesores_Shortcode {
         $records = Area_Profesores_Comedor::get_records_by_date($fecha);
         $summary = Area_Profesores_Comedor::get_summary_by_date($fecha);
 
-        // Course keys (EP3A) → labels (3º EP A).
+        // In course order (1 año A … 2º Bachillerato), then course keys (EP3A) → labels (3º EP A).
+        if (is_array($records)) {
+            usort($records, function ($a, $b) {
+                $ca = Area_Profesores_Cursos::get_curso($a->clase);
+                $cb = Area_Profesores_Cursos::get_curso($b->clase);
+                return ($ca ? $ca['orden'] : 999) <=> ($cb ? $cb['orden'] : 999);
+            });
+        }
         foreach ((array) $records as $r) {
             $c = Area_Profesores_Cursos::get_curso($r->clase);
             if ($c) {
