@@ -6,6 +6,8 @@
  * Version:     1.34.0
  * Author:      Colegio
  * Text Domain: area-profesores
+ * GitHub Plugin URI: vegasmadrid/Area-Profesores
+ * Primary Branch: main
  * Domain Path: /languages
  */
 
