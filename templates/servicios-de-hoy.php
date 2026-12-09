@@ -436,7 +436,7 @@ if (!defined('ABSPATH')) {
                 <span class="ap-section-icon">👪</span>
                 <div>
                     <h2 class="ap-section-title"><?php esc_html_e('Reservas de servicios', 'area-profesores'); ?></h2>
-                    <p class="ap-section-subtitle"><?php esc_html_e('Servicios reservados para este día por las familias o por el colegio. En Primer Ciclo, Infantil y Primaria, el comedor reservado ya está sumado en su clase; las dietas salen arriba.', 'area-profesores'); ?></p>
+                    <p class="ap-section-subtitle"><?php esc_html_e('Servicios reservados para este día por las familias o por el colegio. El comedor reservado ya está sumado en su clase; las dietas salen arriba.', 'area-profesores'); ?></p>
                 </div>
             </div>
             <?php foreach ($ap_fam as $ap_tipo => $ap_lista) : if (!$ap_lista) { continue; } ?>

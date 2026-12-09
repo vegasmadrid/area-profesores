@@ -52,7 +52,7 @@ $cm_dia = function ($f) {
     <!-- 1. COCINA -->
     <section class="ap-adm-bloque" id="adm-cocina">
         <h3 class="ap-adm-h"><span>1</span> <?php esc_html_e('Comidas de los alumnos (para cotejar con cocina)', 'area-profesores'); ?></h3>
-        <p class="ap-records-subtitle"><?php esc_html_e('Comidas validadas en el comedor diario, por comedor y por día: fijos, extras y reservas de las familias. Solo Primer Ciclo, Infantil y Primaria.', 'area-profesores'); ?></p>
+        <p class="ap-records-subtitle"><?php esc_html_e('Comidas validadas en el comedor diario, por comedor y por día: fijos, extras y reservas de las familias. Todas las etapas, de 1 año a 2º de Bachillerato.', 'area-profesores'); ?></p>
 
         <div class="ap-cm-cifras">
             <div><b><?php echo (int) $cm_co['totales']['total']; ?></b><span><?php esc_html_e('comidas de alumnos en el mes', 'area-profesores'); ?></span></div>
