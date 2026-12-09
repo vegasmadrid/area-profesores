@@ -1,6 +1,6 @@
 <?php
 /**
- * Comedor diario por alumnos (Primer Ciclo, Infantil y Primaria).
+ * Comedor diario por alumnos (Primer Ciclo, Infantil, Primaria, ESO y Bachillerato).
  *
  * - Each class has its "comensales fijos": the pupils who always stay, with
  *   the weekdays they stay. Every day they appear marked; the teacher marks the
@@ -14,7 +14,7 @@
  *   ([comedorhoy]) shows the data live.
  * - Secretaría sees the "Comensales" tab: meals per day and the extra meals of
  *   each pupil, by month, to charge them.
- * - Secundaria and Bachillerato are not part of this system.
+ * - Since December 2026 Secundaria (ESO and Bachillerato) works exactly the same.
  */
 
 if (!defined('ABSPATH')) {
@@ -121,7 +121,7 @@ class Area_Profesores_Comensales {
 
     /** Etapas with the daily dining-room system. */
     public static function etapas() {
-        return array('primer_ciclo', 'infantil', 'primaria');
+        return array('primer_ciclo', 'infantil', 'primaria', 'secundaria');
     }
 
     /** Courses of those etapas (key => course). */
@@ -1005,9 +1005,9 @@ class Area_Profesores_Comensales {
     /**
      * Diets to cook on a date, one line per pupil, always from the current reservations
      * ("Dieta", or "Comedor" with diet) of the pupils who eat:
-     * - Primer Ciclo, Infantil y Primaria: the diners of the validated record or, if the
+     * - courses of the daily dining room (every etapa): the diners of the validated record or, if the
      *   class is not validated yet, the expected ones (regular diners and reservations);
-     * - other courses: their reservations.
+     * - other courses (none at the moment): their reservations.
      *
      * @return array { total, tipos: [tipo => n], lineas: [ {clase, curso, nombre, tipo, texto, validado} ] }
      */
@@ -1395,13 +1395,14 @@ class Area_Profesores_Comensales {
 
     /**
      * Dining rooms and the courses (niveles) that eat in each one.
-     * Secundaria and Bachillerato are not part of the system.
      */
     public static function comedores() {
         return array(
             'c1' => array('nombre' => __('Comedor 1', 'area-profesores'), 'niveles' => array('PC1', 'PC2', 'I3')),
             'c2' => array('nombre' => __('Comedor 2', 'area-profesores'), 'niveles' => array('I4', 'I5', 'EP1')),
             'c3' => array('nombre' => __('Comedor 3', 'area-profesores'), 'niveles' => array('EP2', 'EP3', 'EP4', 'EP5', 'EP6')),
+            'c4' => array('nombre' => __('Comedor 4', 'area-profesores'), 'niveles' => array('ESO1', 'ESO2', 'ESO3', 'ESO4')),
+            'c5' => array('nombre' => __('Comedor 5', 'area-profesores'), 'niveles' => array('BACH1', 'BACH2')),
         );
     }
 
@@ -1451,7 +1452,7 @@ class Area_Profesores_Comensales {
             foreach ($c['cursos'] as $cur) {
                 $g = array();
                 foreach ($cur['grupos'] as $x) {
-                    $g[] = $x['grupo'] . ' ' . ($x['total'] === null ? __('sin validar', 'area-profesores') : $x['total']);
+                    $g[] = trim($x['grupo'] . ' ' . ($x['total'] === null ? __('sin validar', 'area-profesores') : $x['total']));
                 }
                 $l[] = '   - ' . $cur['label'] . ': ' . $cur['total'] . (count($g) > 1 || $cur['grupos'][0]['total'] === null ? ' (' . implode(' · ', $g) . ')' : '');
             }

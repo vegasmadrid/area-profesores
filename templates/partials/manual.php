@@ -53,7 +53,7 @@ $m_secciones = array(
         <li><?php esc_html_e('Entra con tu cuenta de Google del colegio pulsando "Acceso Docente". No sirven las cuentas personales (Gmail, Hotmail…).', 'area-profesores'); ?></li>
         <li><?php esc_html_e('Si es tu primer curso en el colegio, pulsa "Solicita aquí tu alta como profesor" y rellena tus datos. Dirección activa tu cuenta y te llega un correo cuando ya puedes entrar.', 'area-profesores'); ?></li>
         <li><?php esc_html_e('Arriba ves tu nombre, tu tutoría o tus clases y la fecha. Si Dirección ha dejado un aviso para el claustro, aparece debajo, en un recuadro.', 'area-profesores'); ?></li>
-        <li><?php esc_html_e('Debajo están las pestañas. Cada profesor ve solo las que necesita: por ejemplo, "Comedor" solo aparece a los profesores de Primer Ciclo, Infantil y Primaria.', 'area-profesores'); ?></li>
+        <li><?php esc_html_e('Debajo están las pestañas. Cada profesor ve solo las que necesita: por ejemplo, "Administración" solo aparece a Dirección, Secretaría y Administración.', 'area-profesores'); ?></li>
         <li><?php esc_html_e('Para salir, pulsa "Salir" (arriba a la derecha). Hazlo siempre si usas un ordenador compartido.', 'area-profesores'); ?></li>
         <li><?php esc_html_e('El Área funciona igual en el móvil: las pestañas se pueden deslizar a los lados.', 'area-profesores'); ?></li>
     </ul>
@@ -102,7 +102,7 @@ $m_secciones = array(
     <h3><span><?php echo (int) $m_i; ?></span> <?php echo esc_html($m_secciones['mi_comida']); ?></h3>
     <p><?php esc_html_e('Se da por hecho que todos los profesores comen en el colegio todos los días (salvo los que Dirección haya marcado como que no comen nunca). Si algún día no vas a comer, márcalo para que cocina no prepare tu comida.', 'area-profesores'); ?></p>
     <ul>
-        <li><?php esc_html_e('En la pestaña "Comedor", arriba, está el recuadro "Mi comida en el colegio". Los profesores de Secundaria y Bachillerato también tienen la pestaña "Comedor", solo con este recuadro.', 'area-profesores'); ?></li>
+        <li><?php esc_html_e('En la pestaña "Comedor", arriba, está el recuadro "Mi comida en el colegio".', 'area-profesores'); ?></li>
         <li><?php esc_html_e('Para hoy: pulsa "Hoy no como". Si cambias de idea, pulsa "Sí como hoy".', 'area-profesores'); ?></li>
         <li><?php esc_html_e('Para otros días: abre "Marcar otros días que no como en el colegio", pulsa los días (se ponen en rojo con "No como") y pulsa "Guardar mis días". Puedes marcar días de las próximas semanas.', 'area-profesores'); ?></li>
         <li><?php printf(esc_html__('Cocina recibe cada día, en el resumen de las %s, cuántos profesores no comen y quiénes. Si cambias el día de hoy después de esa hora, cocina recibe un aviso.', 'area-profesores'), esc_html($m_coc)); ?></li>
@@ -184,7 +184,7 @@ $m_secciones = array(
     <h3><span><?php echo (int) $m_i; ?></span> <?php echo esc_html($m_secciones['comensales']); ?> <em class="ap-manual-solo"><?php esc_html_e('Solo Dirección, Secretaría y Administración', 'area-profesores'); ?></em></h3>
     <p><?php esc_html_e('La pestaña "Administración" reúne lo del mes en dos bloques. Elige el mes con las flechas.', 'area-profesores'); ?></p>
     <ol>
-        <li><strong><?php esc_html_e('Comidas de los alumnos (para cotejar con cocina):', 'area-profesores'); ?></strong> <?php esc_html_e('las comidas validadas de cada día por comedor (Comedor 1, 2 y 3), cuántas fueron extra, cuántas clases validaron y los profesores que no comieron. Abajo, el total del mes para comparar con la factura de cocina. Si un día alguna clase no validó, sale en naranja.', 'area-profesores'); ?></li>
+        <li><strong><?php esc_html_e('Comidas de los alumnos (para cotejar con cocina):', 'area-profesores'); ?></strong> <?php esc_html_e('las comidas validadas de cada día por comedor (Comedor 1 a 5), cuántas fueron extra, cuántas clases validaron y los profesores que no comieron. Abajo, el total del mes para comparar con la factura de cocina. Si un día alguna clase no validó, sale en naranja.', 'area-profesores'); ?></li>
         <li><strong><?php esc_html_e('Cobros a las familias:', 'area-profesores'); ?></strong> <?php esc_html_e('una línea por familia con lo que hay que cobrarle (comidas extra, ampliación con o sin desayuno, ludoteca, dieta…). Pulsa la familia para ver cada alumno, cada servicio y sus días; con el ratón sobre un día ves cómo se pidió. Puedes buscar una familia o desplegarlas todas.', 'area-profesores'); ?></li>
     </ol>
     <ul>

@@ -42,7 +42,7 @@ if (!defined('ABSPATH')) {
 
     <div class="ap-settings-card">
         <h2 class="ap-settings-section-title"><span class="dashicons dashicons-clock"></span> <?php esc_html_e('Comedor diario de Primer Ciclo, Infantil y Primaria', 'area-profesores'); ?></h2>
-        <p class="description"><?php esc_html_e('Cada tutor/a ve la lista de su clase con los comensales fijos ya marcados, marca las excepciones y valida. Secundaria y Bachillerato no usan este sistema.', 'area-profesores'); ?></p>
+        <p class="description"><?php esc_html_e('Cada tutor/a ve la lista de su clase con los comensales fijos ya marcados, marca las excepciones y valida. Lo usan todas las etapas, de 1 año a 2º de Bachillerato.', 'area-profesores'); ?></p>
         <?php if (!$ap_cocina) : ?>
             <div class="notice notice-warning inline"><p><?php esc_html_e('El resumen diario no se enviará a nadie: añade cuentas de Cocina en "Cuentas especiales" o elige otros destinatarios en "Avisos".', 'area-profesores'); ?> <a href="<?php echo esc_url(admin_url('admin.php?page=area-profesores-cuentas#rol-cocina')); ?>"><?php esc_html_e('Cuentas especiales', 'area-profesores'); ?></a> · <a href="<?php echo esc_url(admin_url('admin.php?page=area-profesores-correos#correo-comedor_cocina')); ?>"><?php esc_html_e('Avisos', 'area-profesores'); ?></a></p></div>
         <?php endif; ?>
