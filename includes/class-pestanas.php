@@ -42,7 +42,7 @@ class Area_Profesores_Pestanas {
             'comedor' => array(
                 'nombre'      => __('Comedor', 'area-profesores'),
                 'grupos'      => array('todos'),
-                'descripcion' => __('Los profesores de todas las etapas (y Dirección y Secretaría) ponen el comedor de su clase. Quien no tiene clase asignada solo ve "Mi comida en el colegio".', 'area-profesores'),
+                'descripcion' => __('Los profesores ponen el comedor de su clase. Quien la vea puede poner también el de cualquier otra clase (por ejemplo, el de un compañero que falta), sea tutor o no.', 'area-profesores'),
                 'icono'       => 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z',
             ),
             'administracion' => array(

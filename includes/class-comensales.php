@@ -136,8 +136,10 @@ class Area_Profesores_Comensales {
     }
 
     /**
-     * Whether a teacher uses the dining room: tutors and teachers of those
-     * etapas, Dirección, Secretaría and administrators.
+     * Whether a teacher can put the dining room of a class: everyone who sees the
+     * "Comedor" tab (Área Profesores › Pestañas), tutors or not, so anyone can put
+     * a colleague's class when they are absent. Dirección, Secretaría and
+     * administrators always can.
      */
     public static function puede($user_id) {
         if (!$user_id) {
@@ -146,7 +148,7 @@ class Area_Profesores_Comensales {
         if (user_can($user_id, 'manage_options') || Area_Profesores_Chat::has_direccion_flag($user_id) || Area_Profesores_Alumnos::es_secretaria($user_id)) {
             return true;
         }
-        return (bool) array_intersect(Area_Profesores_Cursos::get_etapas_usuario($user_id), self::etapas());
+        return Area_Profesores_Pestanas::ve($user_id, 'comedor');
     }
 
     /** "Administración" tab (by default Dirección, Secretaría, Administración and administrators). */
@@ -1175,7 +1177,7 @@ class Area_Profesores_Comensales {
      */
     public static function datos_portal($user_id) {
         if (!self::puede($user_id)) {
-            // Teachers of other stages only have "Mi comida" (if they eat at school).
+            // Only reached when the Comedor tab is hidden for this user: "Mi comida" alone.
             if (!$user_id || !self::come_en_colegio($user_id)) {
                 return null;
             }
