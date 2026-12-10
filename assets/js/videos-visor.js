@@ -315,11 +315,43 @@
         this.root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
+    /**
+     * Our own cover with a play button. The YouTube player (with its "Watch on
+     * YouTube" overlay) is only loaded when it is pressed, and then it starts at once.
+     */
+    VideosVisor.prototype.portada = function (videoId, fallback, titulo, alPulsar) {
+        this.marco.innerHTML = '';
+        var b = el('button', 'vv-poster');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Reproducir: ' + titulo);
+        var img = el('img');
+        img.alt = '';
+        if (videoId) {
+            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/maxresdefault.jpg';
+            img.onerror = function () {
+                img.onerror = function () { img.style.visibility = 'hidden'; };
+                img.src = fallback || '';
+            };
+        } else {
+            img.onerror = function () { img.style.visibility = 'hidden'; };
+            img.src = fallback || '';
+        }
+        b.appendChild(img);
+        b.appendChild(el('span', 'vv-poster-play', '▶'));
+        b.addEventListener('click', alPulsar);
+        this.marco.appendChild(b);
+    };
+
     /** Whole playlist (events without the list of videos read from YouTube). */
-    VideosVisor.prototype.serie = function (lista) {
+    VideosVisor.prototype.serie = function (lista, auto) {
+        var self = this;
+        if (!auto) {
+            this.portada('', this.actual.portada, this.actual.titulo, function () { self.serie(lista, true); });
+            return;
+        }
         this.marco.innerHTML = '';
         var f = el('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(lista) + '&rel=0';
+        f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(lista) + '&rel=0&autoplay=1&playsinline=1';
         f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         f.allowFullscreen = true;
         f.title = this.actual.titulo;
@@ -369,8 +401,15 @@
             return;
         }
 
+        if (!auto) {
+            // First video of the event: our cover until it is pressed.
+            if (this.player && this.player.destroy) { try { this.player.destroy(); } catch (err) { /* ignore */ } }
+            this.player = null;
+            this.portada(x.v, x.m, x.t, function () { self.reproducir(n, true); });
+            return;
+        }
         if (this.player && this.player.loadVideoById) {
-            if (auto) { this.player.loadVideoById(x.v); } else { this.player.cueVideoById(x.v); }
+            this.player.loadVideoById(x.v);
             return;
         }
         this.marco.innerHTML = '';
@@ -381,7 +420,7 @@
             self.player = new YT.Player(hueco, {
                 host: 'https://www.youtube-nocookie.com',
                 videoId: x.v,
-                playerVars: { rel: 0, playsinline: 1, modestbranding: 1, autoplay: auto ? 1 : 0 },
+                playerVars: { rel: 0, playsinline: 1, autoplay: 1 },
                 events: {
                     onStateChange: function (ev) {
                         // At the end of a video, the next one.
@@ -396,7 +435,7 @@
             if (self.actual !== e) { return; }
             self.marco.innerHTML = '';
             var f = el('iframe');
-            f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.v) + '?rel=0&playsinline=1' + (auto ? '&autoplay=1' : '');
+            f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.v) + '?rel=0&playsinline=1&autoplay=1';
             f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
             f.allowFullscreen = true;
             f.title = x.t;

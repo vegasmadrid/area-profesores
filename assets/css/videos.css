@@ -52,6 +52,11 @@
 .vv .vv-cont { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
 .vv .vv-marco { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; }
 .vv .vv-marco iframe, .vv .vv-marco > div { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; }
+.vv .vv-poster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: #000; cursor: pointer; display: block; }
+.vv .vv-poster img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; transition: opacity .2s; }
+.vv .vv-poster:hover img, .vv .vv-poster:focus-visible img { opacity: 1; }
+.vv .vv-poster-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: var(--vv-accent, #1e40af); color: #fff; display: grid; place-items: center; font-size: 30px; padding-left: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); transition: transform .15s; }
+.vv .vv-poster:hover .vv-poster-play, .vv .vv-poster:focus-visible .vv-poster-play { transform: translate(-50%, -50%) scale(1.08); }
 .vv .vv-externo { position: absolute; inset: 0; display: grid; place-items: center; }
 .vv .vv-externo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
 .vv .vv-ahora { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 0 0; }
