@@ -270,7 +270,7 @@ if (!defined('ABSPATH')) {
                     <li><?php esc_html_e('En «Pantalla de consentimiento de OAuth» (o «Google Auth Platform») elige el tipo «Externo», pon un nombre (p. ej. «Área de Profesores»), tu correo de asistencia y de contacto, y guarda. No hace falta añadir permisos ni enviar nada a verificar.', 'area-profesores'); ?></li>
                     <li><?php esc_html_e('En «Público» pulsa «Publicar la aplicación» (pasa de «Prueba» a «En producción»). Es importante: en «Prueba» Google corta la conexión cada 7 días.', 'area-profesores'); ?></li>
                     <li><?php esc_html_e('En «Credenciales» (o «Clientes») crea un «ID de cliente de OAuth» de tipo «Aplicación web» con este URI de redirección autorizado:', 'area-profesores'); ?><br><code><?php echo esc_html(Area_Profesores_YouTube::get_redirect_uri()); ?></code></li>
-                    <li><?php esc_html_e('Copia aquí el ID de cliente y el secreto y guarda.', 'area-profesores'); ?></li>
+                    <li><?php esc_html_e('Copia aquí el ID de cliente y el secreto y guarda. Ojo: Google solo enseña el secreto una vez, al crear el cliente; si lo pierdes, en el cliente pulsa «Añadir secreto» y pega el nuevo.', 'area-profesores'); ?></li>
                     <li><?php esc_html_e('Pulsa «Conectar el canal»: elige tu cuenta personal y, cuando Google pregunte, el canal del colegio. Saldrá el aviso «Google no ha verificado esta aplicación»: pulsa «Configuración avanzada» › «Ir a … (no seguro)» y acepta. Es normal: la aplicación es tuya y solo la usas tú.', 'area-profesores'); ?></li>
                 </ol>
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" autocomplete="off">
